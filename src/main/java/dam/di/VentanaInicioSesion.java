@@ -102,6 +102,11 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        System.exit(0);
+    }//GEN-LAST:event_jButton2ActionPerformed
+
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
@@ -110,29 +115,24 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jPasswordField1ActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-        System.exit(0);
-    }//GEN-LAST:event_jButton2ActionPerformed
-
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
         String usuario = jTextField1.getText().trim();
         String contrasena = new String(jPasswordField1.getPassword());
 
         if (usuario.isEmpty() || contrasena.isEmpty()) {
-            JOptionPane.showMessageDialog(this, 
-                    "Escribe el usuario y la contraseña.",
-                    "Faltan datos", 
-                    JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                "Escribe el usuario y la contraseña.",
+                "Faltan datos",
+                JOptionPane.WARNING_MESSAGE);
         } else if (usuario.equals(USUARIO) && contrasena.equals(CONTRASENA)) {
             new VentanaPrincipal().setVisible(true); // Abre la ventana principal
             dispose(); // Cierra esta ventana de inicio de sesión
         } else {
-            JOptionPane.showMessageDialog(this, 
-                    "El usuario o la contraseña no son correctos.",
-                    "No se puede entrar", 
-                    JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                "El usuario o la contraseña no son correctos.",
+                "No se puede entrar",
+                JOptionPane.ERROR_MESSAGE);
             jPasswordField1.setText(""); // Borra la contraseña
             jPasswordField1.requestFocusInWindow();
     }//GEN-LAST:event_jButton1ActionPerformed
