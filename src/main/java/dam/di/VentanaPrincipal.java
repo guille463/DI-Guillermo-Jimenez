@@ -15,51 +15,61 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     /**
      * Creates new form VentanaPrincipal
      */
-    public VentanaPrincipal() {
+       public VentanaPrincipal() {
         initComponents();
         setLocationRelativeTo(null); // Centra la ventana en pantalla
 
-        // 1. Configuramos el modelo para que la columna 0 (foto_perfil) acepte imágenes
+        // 1. Configuramos el modelo de la tabla
         javax.swing.table.DefaultTableModel modelo = new javax.swing.table.DefaultTableModel(
-            new Object[][]{}, // Empieza limpia (o conserva tus filas si prefieres)
+            new Object[][]{},
             new String[]{"foto_perfil", "nombre", "ubicacion", "reseñas"}
         ) {
             @Override
             public Class<?> getColumnClass(int columnIndex) {
                 if (columnIndex == 0) {
-                    return javax.swing.ImageIcon.class; // Columna de imagen
+                    return javax.swing.ImageIcon.class;
                 }
                 if (columnIndex == 3) {
-                    return Double.class; // Columna de reseñas (numérica)
+                    return Double.class;
                 }
-                return String.class; // Columnas nombre y ubicacion
+                return String.class;
             }
 
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false; // Evita editar celdas al hacer doble clic
+                return false;
             }
         };
 
         jTable1.setModel(modelo);
-        jTable1.setRowHeight(60); // Altura de fila para que quepa la foto de 60x60
+        jTable1.setRowHeight(60);
 
-        // 2. Cargamos tu imagen y añadimos la fila de prueba (Cristian)
+        // 2. Cargamos la imagen (asegúrate de tenerla en src/main/resources/dam/di/lmgs/)
         javax.swing.ImageIcon fotoPerfil = null;
-      java.net.URL urlImagen = getClass().getResource("/dam/di/lmgs/descarga-removebg-preview.png");
+        java.net.URL urlImagen = getClass().getResource("/dam/di/lmgs/descarga-removebg-preview.png");
 
-        
         if (urlImagen != null) {
             javax.swing.ImageIcon iconoOriginal = new javax.swing.ImageIcon(urlImagen);
+            
+            // Imagen para la tabla (60x60)
             java.awt.Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(60, 60, java.awt.Image.SCALE_SMOOTH);
             fotoPerfil = new javax.swing.ImageIcon(imagenEscalada);
+            
+            // Imagen en pequeño encima del botón "usuario" (32x32)
+            java.awt.Image imgBoton = iconoOriginal.getImage().getScaledInstance(32, 32, java.awt.Image.SCALE_SMOOTH);
+            jButton1.setIcon(new javax.swing.ImageIcon(imgBoton));
+            jButton1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+            jButton1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         } else {
-            System.err.println("Imagen no encontrada: revisa la ruta /dam/di/Imgs/descarga-removebg-preview.png");
+            System.err.println("Imagen no encontrada: revisa la ruta en src/main/resources/dam/di/lmgs/");
         }
 
-        // 3. Añadimos la fila a la tabla
+        // 3. Añadimos las filas a la tabla (nota el 5.0 en Double)
         modelo.addRow(new Object[]{fotoPerfil, "Cristian", "Granada", 4.5});
+        modelo.addRow(new Object[]{fotoPerfil, "Jorge", "Granada", 3.5});
+        modelo.addRow(new Object[]{fotoPerfil, "Guillermo", "Granada", 5.0});
     }
+
 
 
     /**
@@ -136,16 +146,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 243, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(36, 36, 36))
+                .addGap(33, 33, 33))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(91, 91, 91)
+                        .addGap(89, 89, 89)
                         .addComponent(jButton1)
-                        .addGap(72, 72, 72)
+                        .addGap(74, 74, 74)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(76, 76, 76)
