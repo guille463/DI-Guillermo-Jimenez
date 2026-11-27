@@ -17,6 +17,10 @@ public class VentanaInicioSesionLayouts extends javax.swing.JFrame {
      */
     public VentanaInicioSesionLayouts() {
         initComponents();
+        setMinimumSize(getSize());
+setLocationRelativeTo(null);
+getRootPane().setDefaultButton(jButton1);
+
     }
 
     /**
@@ -27,58 +31,82 @@ public class VentanaInicioSesionLayouts extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        jLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jTextField1 = new javax.swing.JTextField();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jTextField2 = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jPasswordField1 = new javax.swing.JPasswordField();
+        chkMostrar = new javax.swing.JCheckBox();
+        jLabel1 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("YouCare . Inicio sesion");
-        getContentPane().add(jLabel1, java.awt.BorderLayout.PAGE_START);
+        setTitle("YouCare.Inicio de sesion");
 
         jPanel1.setLayout(new java.awt.BorderLayout());
 
-        jTextField1.setBackground(new java.awt.Color(204, 204, 204));
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jTextField1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField1.setText("Iniciar sesión");
-        jPanel1.add(jTextField1, java.awt.BorderLayout.PAGE_START);
-
         jPanel2.setBackground(new java.awt.Color(204, 255, 204));
         jPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 15, 1));
-        jPanel2.setLayout(new java.awt.GridLayout(2, 2, 10, 10));
+        jPanel2.setLayout(new java.awt.GridBagLayout());
 
-        jLabel2.setText("jLabel2");
-        jPanel2.add(jLabel2);
-        jPanel2.add(jTextField2);
+        jLabel2.setText("Usuario:");
+        jPanel2.add(jLabel2, new java.awt.GridBagConstraints());
 
-        jLabel3.setText("jLabel3");
-        jPanel2.add(jLabel3);
+        jTextField2.setColumns(15);
+        jTextField2.setToolTipText("Introduce tu nombre de usuario");
+        jTextField2.addActionListener(this::jTextField2ActionPerformed);
+        jPanel2.add(jTextField2, new java.awt.GridBagConstraints());
 
-        jPasswordField1.addActionListener(this::jPasswordField1ActionPerformed);
-        jPanel2.add(jPasswordField1);
+        jLabel3.setText("Contraseña:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.ipadx = 10;
+        gridBagConstraints.ipady = 10;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
+        jPanel2.add(jLabel3, gridBagConstraints);
+
+        jPasswordField1.setColumns(15);
+        jPasswordField1.setToolTipText("Introduce tu contraseña");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        jPanel2.add(jPasswordField1, gridBagConstraints);
+
+        chkMostrar.setText("Mostrar contraseña");
+        chkMostrar.setToolTipText("Muestra u oculta la contraseña");
+        chkMostrar.addActionListener(this::chkMostrarActionPerformed);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(5, 0, 0, 0);
+        jPanel2.add(chkMostrar, gridBagConstraints);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.CENTER);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("YouCare.Inicio de sesion");
+        jPanel1.add(jLabel1, java.awt.BorderLayout.PAGE_START);
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
 
         jPanel3.setBackground(new java.awt.Color(255, 204, 102));
 
         jButton1.setText("Entrar");
+        jButton1.setToolTipText("Accede a la pantalla principal");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel3.add(jButton1);
 
         jButton2.setText("Salir");
+        jButton2.setToolTipText("Cierra la aplicación");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel3.add(jButton2);
 
         getContentPane().add(jPanel3, java.awt.BorderLayout.PAGE_END);
@@ -86,9 +114,32 @@ public class VentanaInicioSesionLayouts extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jPasswordField1ActionPerformed
+       String usuario = jTextField2.getText();
+new VentanaPrincipalLayout(usuario).setVisible(true);
+this.dispose();
+
+
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        System.exit(0);
+
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+        // TODO add your handling code here:
+        jPasswordField1.requestFocusInWindow();
+
+    }//GEN-LAST:event_jTextField2ActionPerformed
+
+    private void chkMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMostrarActionPerformed
+        // TODO add your handling code here:
+        jPasswordField1.setEchoChar(chkMostrar.isSelected() ? (char) 0 : '•');
+
+    }//GEN-LAST:event_chkMostrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -116,6 +167,7 @@ public class VentanaInicioSesionLayouts extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JCheckBox chkMostrar;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
@@ -125,7 +177,6 @@ public class VentanaInicioSesionLayouts extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     // End of variables declaration//GEN-END:variables
 }
