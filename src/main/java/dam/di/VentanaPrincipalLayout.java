@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package dam.di;
+import javax.swing.JOptionPane;
+
 
 /**
  *
@@ -22,6 +24,8 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
     public VentanaPrincipalLayout(String usuario) {
     this();
     lblEstado.setText("Sesión iniciada: " + usuario);
+    
+    
 }
 
 
@@ -42,9 +46,27 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
         lblEstado = new javax.swing.JLabel();
+        mbnPrincipal = new javax.swing.JMenuBar();
+        mnuArchivo = new javax.swing.JMenu();
+        mniCerrarSesion = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
+        mniSalir = new javax.swing.JMenuItem();
+        mnuCliente = new javax.swing.JMenu();
+        mniNuevoCliente = new javax.swing.JMenuItem();
+        mniListadoCliente = new javax.swing.JMenuItem();
+        mnuEmpresa = new javax.swing.JMenu();
+        mniNuevaEmpresa = new javax.swing.JMenuItem();
+        mniListarEmpresa = new javax.swing.JMenuItem();
+        mnuAyuda = new javax.swing.JMenu();
+        mniAcercaDe = new javax.swing.JMenuItem();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("YouCare.Ventana principal");
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         lblNombre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblNombre.setText("YouCare");
@@ -59,6 +81,7 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         pnlBotones.setLayout(new java.awt.BorderLayout());
 
         btnCerrarSesion.setText("Cerrar sesion");
+        btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
         jPanel1.add(btnCerrarSesion);
 
         btnSalir.setText("Salir");
@@ -75,13 +98,111 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
 
         getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
 
+        mnuArchivo.setMnemonic('A');
+        mnuArchivo.setText("Archivo");
+
+        mniCerrarSesion.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniCerrarSesion.setText("Cerrar Sesion");
+        mniCerrarSesion.addActionListener(this::mniCerrarSesionActionPerformed);
+        mnuArchivo.add(mniCerrarSesion);
+        mnuArchivo.add(jSeparator1);
+
+        mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniSalir.setText("Salir");
+        mniSalir.addActionListener(this::mniSalirActionPerformed);
+        mnuArchivo.add(mniSalir);
+
+        mbnPrincipal.add(mnuArchivo);
+
+        mnuCliente.setMnemonic('C');
+        mnuCliente.setText("Cliente");
+
+        mniNuevoCliente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniNuevoCliente.setText("Nuevo");
+        mniNuevoCliente.addActionListener(this::mniNuevoClienteActionPerformed);
+        mnuCliente.add(mniNuevoCliente);
+
+        mniListadoCliente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniListadoCliente.setText("Listado");
+        mniListadoCliente.addActionListener(this::mniListadoClienteActionPerformed);
+        mnuCliente.add(mniListadoCliente);
+
+        mbnPrincipal.add(mnuCliente);
+
+        mnuEmpresa.setMnemonic('E');
+        mnuEmpresa.setText("Empresa");
+
+        mniNuevaEmpresa.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_J, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniNuevaEmpresa.setText("Nueva");
+        mnuEmpresa.add(mniNuevaEmpresa);
+
+        mniListarEmpresa.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_K, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniListarEmpresa.setText("Listado");
+        mnuEmpresa.add(mniListarEmpresa);
+
+        mbnPrincipal.add(mnuEmpresa);
+
+        mnuAyuda.setMnemonic('Y');
+        mnuAyuda.setText("Ayuda");
+
+        mniAcercaDe.setText("Acerca de ");
+        mniAcercaDe.addActionListener(this::mniAcercaDeActionPerformed);
+        mnuAyuda.add(mniAcercaDe);
+
+        mbnPrincipal.add(mnuAyuda);
+
+        setJMenuBar(mbnPrincipal);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
         // TODO add your handling code here:
-        System.exit(0);
+        confirmarSalida(); 
     }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
+        // TODO add your handling code here:
+      VentanaInicioSesionLayouts login = new VentanaInicioSesionLayouts();
+    login.setVisible(true);
+    
+    // 2. Cierra la ventana principal actual
+    this.dispose();
+    }//GEN-LAST:event_btnCerrarSesionActionPerformed
+
+    private void mniCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCerrarSesionActionPerformed
+        // TODO add your handling code here:
+        btnCerrarSesionActionPerformed(evt); 
+    }//GEN-LAST:event_mniCerrarSesionActionPerformed
+
+    private void mniSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSalirActionPerformed
+        // TODO add your handling code here:
+        confirmarSalida(); 
+    }//GEN-LAST:event_mniSalirActionPerformed
+
+    private void mniNuevoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoClienteActionPerformed
+        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, "Disponible proximamente."); 
+    }//GEN-LAST:event_mniNuevoClienteActionPerformed
+
+    private void mniListadoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoClienteActionPerformed
+        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, "Disponible proximamente");
+    }//GEN-LAST:event_mniListadoClienteActionPerformed
+
+    private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
+        // TODO add your handling code here:
+         JOptionPane.showMessageDialog(this,
+        "YouCare\nVersión 0.2 (Hito 2)\n\n"
+        + "Hecho por Guillermo Jiménez\n2.º DAM · Desarrollo de Interfaces",
+        "Acerca de YouCare",
+        JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_mniAcercaDeActionPerformed
+
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        // TODO add your handling code here:
+        confirmarSalida();
+    }//GEN-LAST:event_formWindowClosing
 
     /**
      * @param args the command line arguments
@@ -113,9 +234,33 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
     private javax.swing.JButton btnSalir;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JMenuBar mbnPrincipal;
+    private javax.swing.JMenuItem mniAcercaDe;
+    private javax.swing.JMenuItem mniCerrarSesion;
+    private javax.swing.JMenuItem mniListadoCliente;
+    private javax.swing.JMenuItem mniListarEmpresa;
+    private javax.swing.JMenuItem mniNuevaEmpresa;
+    private javax.swing.JMenuItem mniNuevoCliente;
+    private javax.swing.JMenuItem mniSalir;
+    private javax.swing.JMenu mnuArchivo;
+    private javax.swing.JMenu mnuAyuda;
+    private javax.swing.JMenu mnuCliente;
+    private javax.swing.JMenu mnuEmpresa;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlContenido;
     // End of variables declaration//GEN-END:variables
+    private void confirmarSalida() {
+    int respuesta = JOptionPane.showConfirmDialog(this,
+            "¿Seguro que quieres salir de YouCare?",
+            "Salir",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE);
+    if (respuesta == JOptionPane.YES_OPTION) {
+        System.exit(0);
+    }
 }
+}
+
