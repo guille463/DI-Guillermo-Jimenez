@@ -57,8 +57,12 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         mnuEmpresa = new javax.swing.JMenu();
         mniNuevaEmpresa = new javax.swing.JMenuItem();
         mniListarEmpresa = new javax.swing.JMenuItem();
+        mnuCuidador = new javax.swing.JMenu();
+        mniNuevoCuidador = new javax.swing.JMenuItem();
+        mniListado = new javax.swing.JMenuItem();
         mnuAyuda = new javax.swing.JMenu();
         mniAcercaDe = new javax.swing.JMenuItem();
+        jMenuItem1 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("YouCare.Ventana principal");
@@ -118,12 +122,13 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         mnuCliente.setText("Cliente");
 
         mniNuevoCliente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        mniNuevoCliente.setText("Nuevo");
+        mniNuevoCliente.setText("Nuevo/a");
         mniNuevoCliente.addActionListener(this::mniNuevoClienteActionPerformed);
         mnuCliente.add(mniNuevoCliente);
 
         mniListadoCliente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniListadoCliente.setText("Listado");
+        mniListadoCliente.setEnabled(false);
         mniListadoCliente.addActionListener(this::mniListadoClienteActionPerformed);
         mnuCliente.add(mniListadoCliente);
 
@@ -138,16 +143,38 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
 
         mniListarEmpresa.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_K, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniListarEmpresa.setText("Listado");
+        mniListarEmpresa.setEnabled(false);
         mnuEmpresa.add(mniListarEmpresa);
 
         mbnPrincipal.add(mnuEmpresa);
 
+        mnuCuidador.setText("Cuidador/a");
+
+        mniNuevoCuidador.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_X, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniNuevoCuidador.setText("Nuevo/a");
+        mniNuevoCuidador.addActionListener(this::mniNuevoCuidadorActionPerformed);
+        mnuCuidador.add(mniNuevoCuidador);
+
+        mniListado.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_R, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniListado.setText("Listado");
+        mniListado.setEnabled(false);
+        mniListado.addActionListener(this::mniListadoActionPerformed);
+        mnuCuidador.add(mniListado);
+
+        mbnPrincipal.add(mnuCuidador);
+
         mnuAyuda.setMnemonic('Y');
         mnuAyuda.setText("Ayuda");
 
+        mniAcercaDe.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_M, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniAcercaDe.setText("Acerca de ");
         mniAcercaDe.addActionListener(this::mniAcercaDeActionPerformed);
         mnuAyuda.add(mniAcercaDe);
+
+        jMenuItem1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_T, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        jMenuItem1.setText("Atajos de Teclado");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
+        mnuAyuda.add(jMenuItem1);
 
         mbnPrincipal.add(mnuAyuda);
 
@@ -204,6 +231,39 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         confirmarSalida();
     }//GEN-LAST:event_formWindowClosing
 
+    private void mniNuevoCuidadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoCuidadorActionPerformed
+        // TODO add your handling code here:
+         JOptionPane.showMessageDialog(this, "Disponible proximamente");
+    }//GEN-LAST:event_mniNuevoCuidadorActionPerformed
+
+    private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
+        // TODO add your handling code here:
+         JOptionPane.showMessageDialog(this, "Disponible proximamente");
+    }//GEN-LAST:event_mniListadoActionPerformed
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        // TODO add your handling code here:
+           JOptionPane.showMessageDialog(this,
+            "Atajos de teclado de YouCare:\n\n"
+            + "ARCHIVO\n"
+            + "• Ctrl + A : Cerrar sesión\n"
+            + "• Ctrl + Q : Salir\n\n"
+            + "CLIENTE\n"
+            + "• Ctrl + N : Nuevo/a cliente\n"
+            + "• Ctrl + L : Listado de clientes\n\n"
+            + "EMPRESA\n"
+            + "• Ctrl + J : Nueva empresa\n"
+            + "• Ctrl + K : Listado de empresas\n\n"
+            + "CUIDADOR/A\n"
+            + "• Ctrl + X : Nuevo/a cuidador/a\n"
+            + "• Ctrl + R : Listado de cuidadores/as\n\n"
+            + "AYUDA\n"
+            + "• Ctrl + M : Acerca de\n"
+            + "• Ctrl + T : Atajos de teclado",
+            "Atajos de teclado",
+            JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -233,6 +293,7 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
     private javax.swing.JButton btnCerrarSesion;
     private javax.swing.JButton btnSalir;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JLabel lblEstado;
@@ -240,25 +301,32 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
     private javax.swing.JMenuBar mbnPrincipal;
     private javax.swing.JMenuItem mniAcercaDe;
     private javax.swing.JMenuItem mniCerrarSesion;
+    private javax.swing.JMenuItem mniListado;
     private javax.swing.JMenuItem mniListadoCliente;
     private javax.swing.JMenuItem mniListarEmpresa;
     private javax.swing.JMenuItem mniNuevaEmpresa;
     private javax.swing.JMenuItem mniNuevoCliente;
+    private javax.swing.JMenuItem mniNuevoCuidador;
     private javax.swing.JMenuItem mniSalir;
     private javax.swing.JMenu mnuArchivo;
     private javax.swing.JMenu mnuAyuda;
     private javax.swing.JMenu mnuCliente;
+    private javax.swing.JMenu mnuCuidador;
     private javax.swing.JMenu mnuEmpresa;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlContenido;
     // End of variables declaration//GEN-END:variables
     private void confirmarSalida() {
-    int respuesta = JOptionPane.showConfirmDialog(this,
+       Object[] opciones = {"Salir", "Cancelar"};
+    int r = JOptionPane.showOptionDialog(this,
             "¿Seguro que quieres salir de YouCare?",
             "Salir",
             JOptionPane.YES_NO_OPTION,
-            JOptionPane.QUESTION_MESSAGE);
-    if (respuesta == JOptionPane.YES_OPTION) {
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            opciones,
+            opciones[1]); 
+    if (r == 0) {
         System.exit(0);
     }
 }
