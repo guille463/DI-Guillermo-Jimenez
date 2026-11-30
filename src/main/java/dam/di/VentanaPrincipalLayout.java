@@ -53,15 +53,19 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         mniSalir = new javax.swing.JMenuItem();
         mnuCliente = new javax.swing.JMenu();
         mniNuevoCliente = new javax.swing.JMenuItem();
+        jSeparator2 = new javax.swing.JPopupMenu.Separator();
         mniListadoCliente = new javax.swing.JMenuItem();
         mnuEmpresa = new javax.swing.JMenu();
         mniNuevaEmpresa = new javax.swing.JMenuItem();
+        jSeparator3 = new javax.swing.JPopupMenu.Separator();
         mniListarEmpresa = new javax.swing.JMenuItem();
         mnuCuidador = new javax.swing.JMenu();
         mniNuevoCuidador = new javax.swing.JMenuItem();
+        jSeparator4 = new javax.swing.JPopupMenu.Separator();
         mniListado = new javax.swing.JMenuItem();
         mnuAyuda = new javax.swing.JMenu();
         mniAcercaDe = new javax.swing.JMenuItem();
+        jSeparator5 = new javax.swing.JPopupMenu.Separator();
         jMenuItem1 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
@@ -125,6 +129,7 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         mniNuevoCliente.setText("Nuevo/a");
         mniNuevoCliente.addActionListener(this::mniNuevoClienteActionPerformed);
         mnuCliente.add(mniNuevoCliente);
+        mnuCliente.add(jSeparator2);
 
         mniListadoCliente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniListadoCliente.setText("Listado");
@@ -140,6 +145,7 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         mniNuevaEmpresa.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_J, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniNuevaEmpresa.setText("Nueva");
         mnuEmpresa.add(mniNuevaEmpresa);
+        mnuEmpresa.add(jSeparator3);
 
         mniListarEmpresa.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_K, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniListarEmpresa.setText("Listado");
@@ -154,6 +160,7 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         mniNuevoCuidador.setText("Nuevo/a");
         mniNuevoCuidador.addActionListener(this::mniNuevoCuidadorActionPerformed);
         mnuCuidador.add(mniNuevoCuidador);
+        mnuCuidador.add(jSeparator4);
 
         mniListado.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_R, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniListado.setText("Listado");
@@ -170,6 +177,7 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         mniAcercaDe.setText("Acerca de ");
         mniAcercaDe.addActionListener(this::mniAcercaDeActionPerformed);
         mnuAyuda.add(mniAcercaDe);
+        mnuAyuda.add(jSeparator5);
 
         jMenuItem1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_T, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMenuItem1.setText("Atajos de Teclado");
@@ -296,6 +304,10 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
+    private javax.swing.JPopupMenu.Separator jSeparator2;
+    private javax.swing.JPopupMenu.Separator jSeparator3;
+    private javax.swing.JPopupMenu.Separator jSeparator4;
+    private javax.swing.JPopupMenu.Separator jSeparator5;
     private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JMenuBar mbnPrincipal;

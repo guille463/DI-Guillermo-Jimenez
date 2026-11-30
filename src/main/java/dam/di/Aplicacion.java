@@ -11,6 +11,6 @@ package dam.di;
 public class Aplicacion {
 
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(()->new VentanaInicioSesion().setVisible(true));
+        java.awt.EventQueue.invokeLater(()->new VentanaInicioSesionLayouts().setVisible(true));
     }
 }
