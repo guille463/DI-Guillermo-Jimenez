@@ -7,4 +7,10 @@
 ### Hito 0
 - Hecho: ficha en `FICHA.md` y bocetos en `bocetos/`.
 ### Hito 1
-- Pendiente.
+- Termiando.
+
+### Hito 2 Parte 1
+Terminada
+
+### Hito 2 Formulario
+Terminado solo Cliente, falta Empresa
