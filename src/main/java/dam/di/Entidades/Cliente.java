@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package dam.di;
+package dam.di.Entidades;
 
 public class Cliente {
     private String nombre;
@@ -13,11 +13,12 @@ public class Cliente {
     private String provincia;
     private String modalidad;
     private boolean disponible;
+    private String dni;
 
     public Cliente() {
     }
 
-    public Cliente(String nombre, String ubicacion, int edad, double resenas, String provincia, String modalidad, boolean disponible) {
+    public Cliente(String nombre, String ubicacion, int edad, double resenas, String provincia, String modalidad, boolean disponible, String dni) {
         this.nombre = nombre;
         this.ubicacion = ubicacion;
         this.edad = edad;
@@ -25,6 +26,7 @@ public class Cliente {
         this.provincia = provincia;
         this.modalidad = modalidad;
         this.disponible = disponible;
+        this.dni = dni;
     }
 
     // Getters y Setters (en NetBeans: Alt + Insert -> Getter and Setter...)
@@ -45,6 +47,9 @@ public class Cliente {
 
     public String getModalidad() { return modalidad; }
     public void setModalidad(String modalidad) { this.modalidad = modalidad; }
+    
+     public String getDni() { return dni; }
+    public void setDni(String dni) { this.dni = dni; }
 
     public boolean isDisponible() { return disponible; }
     public void setDisponible(boolean disponible) { this.disponible = disponible; }

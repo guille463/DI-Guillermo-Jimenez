@@ -2,25 +2,22 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
-package dam.di;
+package dam.di.Formularios;
 
 /**
  *
  * @author DAM
  */
-public class FormularioNuevoSosio extends javax.swing.JDialog {
+public class NuevaEmpresaFormulario extends javax.swing.JDialog {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormularioNuevoSosio.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(NuevaEmpresaFormulario.class.getName());
 
     /**
-     * Creates new form FormularioNuevoSosio
+     * Creates new form NuevaEmpresaFormulario
      */
-    public FormularioNuevoSosio(java.awt.Frame parent, boolean modal) {
+    public NuevaEmpresaFormulario(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-       
-    
-        
     }
 
     /**
@@ -32,44 +29,18 @@ public class FormularioNuevoSosio extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        pnlCentro = new javax.swing.JPanel();
-        pnlPersonales = new javax.swing.JPanel();
-        lblNombre = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        lblUbicacion = new javax.swing.JLabel();
-        txtUbicacion = new javax.swing.JTextField();
-        spnEdad = new javax.swing.JLabel();
-        jSpinner1 = new javax.swing.JSpinner();
-        pnlServicio = new javax.swing.JPanel();
-
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Nuevo Cliente");
-        setModal(true);
-        setResizable(false);
 
-        pnlCentro.setLayout(new java.awt.BorderLayout());
-
-        pnlPersonales.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos Personales"));
-        pnlPersonales.setLayout(new java.awt.GridLayout(3, 2, 10, 8));
-
-        lblNombre.setText("Nombre*");
-        pnlPersonales.add(lblNombre);
-        pnlPersonales.add(txtNombre);
-
-        lblUbicacion.setText("Ubicacion*");
-        pnlPersonales.add(lblUbicacion);
-        pnlPersonales.add(txtUbicacion);
-
-        spnEdad.setText("Edad*");
-        pnlPersonales.add(spnEdad);
-        pnlPersonales.add(jSpinner1);
-
-        pnlCentro.add(pnlPersonales, java.awt.BorderLayout.CENTER);
-
-        pnlServicio.setLayout(new java.awt.GridLayout(4, 2, 10, 8));
-        pnlCentro.add(pnlServicio, java.awt.BorderLayout.CENTER);
-
-        getContentPane().add(pnlCentro, java.awt.BorderLayout.CENTER);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 300, Short.MAX_VALUE)
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -99,7 +70,7 @@ public class FormularioNuevoSosio extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                FormularioNuevoSosio dialog = new FormularioNuevoSosio(new javax.swing.JFrame(), true);
+                NuevaEmpresaFormulario dialog = new NuevaEmpresaFormulario(new javax.swing.JFrame(), true);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -112,14 +83,5 @@ public class FormularioNuevoSosio extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JSpinner jSpinner1;
-    private javax.swing.JLabel lblNombre;
-    private javax.swing.JLabel lblUbicacion;
-    private javax.swing.JPanel pnlCentro;
-    private javax.swing.JPanel pnlPersonales;
-    private javax.swing.JPanel pnlServicio;
-    private javax.swing.JLabel spnEdad;
-    private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtUbicacion;
     // End of variables declaration//GEN-END:variables
 }
