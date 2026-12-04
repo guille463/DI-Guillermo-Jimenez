@@ -9,19 +9,21 @@ public class Empresa {
     private String ubicacion;
     private int aniosExperiencia;
     private double resenas;
-    private String categoria; // O provincia
+    private String CIF;
+    private String provincia;
     private String modalidad;
     private boolean verificado;
 
     public Empresa() {
     }
 
-    public Empresa(String nombre, String ubicacion, int aniosExperiencia, double resenas, String categoria, String modalidad, boolean verificado) {
+    public Empresa(String nombre, String ubicacion, int aniosExperiencia, double resenas, String categoria, String modalidad, boolean verificado, String provincia) {
         this.nombre = nombre;
         this.ubicacion = ubicacion;
         this.aniosExperiencia = aniosExperiencia;
         this.resenas = resenas;
-        this.categoria = categoria;
+        this.CIF = categoria;
+        this.provincia = provincia;
         this.modalidad = modalidad;
         this.verificado = verificado;
     }
@@ -29,6 +31,9 @@ public class Empresa {
     // Getters y Setters (en NetBeans: Alt + Insert -> Getter and Setter...)
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
+    
+    public String getProvincia() { return provincia; }
+    public void setProvincia(String nombre) { this.provincia = provincia; }
 
     public String getUbicacion() { return ubicacion; }
     public void setUbicacion(String ubicacion) { this.ubicacion = ubicacion; }
@@ -39,8 +44,8 @@ public class Empresa {
     public double getResenas() { return resenas; }
     public void setResenas(double resenas) { this.resenas = resenas; }
 
-    public String getCategoria() { return categoria; }
-    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public String getCategoria() { return CIF; }
+    public void setCategoria(String categoria) { this.CIF = categoria; }
 
     public String getModalidad() { return modalidad; }
     public void setModalidad(String modalidad) { this.modalidad = modalidad; }

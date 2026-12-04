@@ -8,7 +8,7 @@ import dam.di.Entidades.Empresa;
 
 public class PruebaEmpresa {
     public static void main(String[] args) {
-        Empresa empresa = new Empresa("Cuidados Sierra Nevada", "Chana, Granada", 12, 4.7, "Residencia y Domicilio", "Ambos", true);
+        Empresa empresa = new Empresa("Nombre", "Ubicación", 5, 4.5, "B12345678", "Online", true, "Granada");
         System.out.println(empresa);
 
         empresa.setResenas(4.9);

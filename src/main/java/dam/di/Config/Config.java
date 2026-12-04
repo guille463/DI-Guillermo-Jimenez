@@ -32,4 +32,25 @@ public class Config {
     public static final String MSG_NOMBRE_INVALIDO = "El nombre solo puede contener letras y espacios.";
     public static final String MSG_DNI_INVALIDO = "El DNI debe tener 8 números seguidos de una letra (ej. 12345678A).";
     public static final String MSG_PROVINCIA_NO_SELECCIONADA = "Debes seleccionar una provincia de la lista.";
+    
+    
+  // ==========================================
+    // CONSTANTES PARA EMPRESA
+    // ==========================================
+    public static final int MAX_LENGTH_CIF = 9;
+    public static final int MAX_LENGTH_NOMBRE_EMPRESA = 80;
+
+    // Rango de Años de experiencia
+    public static final int EXPERIENCIA_INICIAL = 0;
+    public static final int EXPERIENCIA_MINIMA = 1;   // Pon 0 si permites empresas recién creadas
+    public static final int EXPERIENCIA_MAXIMA = 150;
+
+    // Regex para Empresa (permite letras, números, puntos, guiones, etc. y CIF español)
+    public static final String REGEX_NOMBRE_EMPRESA = "^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\\s.,&-]+$";
+    public static final String REGEX_CIF = "^[ABCDEFGHJKLMNPQRSUVW][0-9]{7}[0-9A-J]$";
+
+    // Mensajes de error específicos de Empresa
+    public static final String MSG_NOMBRE_EMPRESA_INVALIDO = "El nombre de la empresa contiene caracteres no válidos.";
+    public static final String MSG_CIF_INVALIDO = "El CIF debe tener 1 letra válida, 7 números y 1 dígito/letra de control (ej. B12345678).";
+    public static final String MSG_EXPERIENCIA_INVALIDA = "Los años de experiencia deben estar entre " + EXPERIENCIA_MINIMA + " y " + EXPERIENCIA_MAXIMA + ".";
 }
