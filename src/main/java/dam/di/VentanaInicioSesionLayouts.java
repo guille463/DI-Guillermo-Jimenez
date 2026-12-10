@@ -47,6 +47,7 @@ getRootPane().setDefaultButton(jButton1);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("YouCare.Inicio de sesion");
+        setResizable(false);
 
         jPanel1.setLayout(new java.awt.BorderLayout());
 
@@ -73,6 +74,7 @@ getRootPane().setDefaultButton(jButton1);
 
         jPasswordField1.setColumns(15);
         jPasswordField1.setToolTipText("Introduce tu contraseña");
+        jPasswordField1.addActionListener(this::jPasswordField1ActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -140,6 +142,10 @@ this.dispose();
         jPasswordField1.setEchoChar(chkMostrar.isSelected() ? (char) 0 : '•');
 
     }//GEN-LAST:event_chkMostrarActionPerformed
+
+    private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jPasswordField1ActionPerformed
 
     /**
      * @param args the command line arguments

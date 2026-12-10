@@ -4,6 +4,8 @@
  */
 package dam.di;
 import javax.swing.JOptionPane;
+import dam.di.Entidades.Cliente;
+import dam.di.Formularios.FormularioNuevoCliente;
 
 
 /**
@@ -13,20 +15,97 @@ import javax.swing.JOptionPane;
 public class VentanaPrincipalLayout extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipalLayout.class.getName());
+    private java.util.ArrayList<Cliente> clientes = new java.util.ArrayList<>();
+    private javax.swing.table.DefaultTableModel modelo;
 
-    /**
-     * Creates new form VentanaPrincipalLayout
-     */
+   
     public VentanaPrincipalLayout() {
         initComponents();
+        modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
+    lblContador.setText("Clientes: 0");
+    setLocationRelativeTo(null);
     }
     
     public VentanaPrincipalLayout(String usuario) {
     this();
-    lblEstado.setText("Sesión iniciada: " + usuario);
-    
-    
+    lblEstado.setText("Sesión iniciada: " + usuario);  
 }
+    
+    
+private void refrescarTabla() {
+    modelo.setRowCount(0);
+    for (Cliente c : clientes) {
+        modelo.addRow(new Object[]{
+            c.getDni(),
+            c.getNombre(),
+            c.getEdad(),
+            c.getUbicacion(),
+            c.getProvincia(),
+            c.getModalidad(),
+            c.getResenas(),
+            c.isDisponible()
+        });
+    }
+    lblContador.setText("Clientes: " + clientes.size());
+}
+
+
+private int clienteSeleccionado() {
+    int fila = tblClientes.getSelectedRow();
+    if (fila == -1) {
+        return -1;
+    }
+    return tblClientes.convertRowIndexToModel(fila);
+}
+
+
+private void editarCliente() {
+    int posicion = clienteSeleccionado();
+    if (posicion == -1) {
+        JOptionPane.showMessageDialog(this, "Selecciona en la tabla el cliente que quieres editar.",
+                "Editar cliente", JOptionPane.INFORMATION_MESSAGE);
+        return;
+    }
+    FormularioNuevoCliente formulario = new FormularioNuevoCliente(this, true);
+    formulario.cargar(clientes.get(posicion));
+    formulario.setVisible(true);
+
+    Cliente clienteEditado = formulario.getClienteCreado(); 
+    if (clienteEditado != null) {
+        clientes.set(posicion, clienteEditado);
+        refrescarTabla();
+    }
+}
+
+
+private void borrarCliente() {
+    int posicion = clienteSeleccionado();
+    if (posicion == -1) {
+        JOptionPane.showMessageDialog(this, "Selecciona en la tabla el cliente que quieres borrar.",
+                "Borrar cliente", JOptionPane.INFORMATION_MESSAGE);
+        return;
+    }
+    Cliente cliente = clientes.get(posicion);
+    int respuesta = JOptionPane.showConfirmDialog(this,
+            "¿Seguro que quieres borrar a " + cliente.getNombre() + "?\nNo se puede deshacer.",
+            "Borrar cliente", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+    if (respuesta == JOptionPane.YES_OPTION) {
+        clientes.remove(posicion);
+        refrescarTabla();
+    }
+}
+
+
+private void filtrar(String texto) {
+    javax.swing.table.TableRowSorter<?> ordenador = (javax.swing.table.TableRowSorter<?>) tblClientes.getRowSorter();
+    if (texto.isEmpty()) {
+        ordenador.setRowFilter(null);
+    } else {
+       
+        ordenador.setRowFilter(javax.swing.RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(texto), 1));
+    }
+}
+
 
 
     /**
@@ -40,7 +119,15 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
 
         lblNombre = new javax.swing.JLabel();
         pnlContenido = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        lblContador = new javax.swing.JLabel();
+        scpClientes = new javax.swing.JScrollPane();
+        tblClientes = new javax.swing.JTable();
+        pnlHerramientas = new javax.swing.JPanel();
+        btnNuevo = new javax.swing.JButton();
+        btnEditar = new javax.swing.JButton();
+        btnBorrar = new javax.swing.JButton();
+        lblBuscarPorNombre = new javax.swing.JLabel();
+        txtBuscar = new javax.swing.JTextField();
         pnlBotones = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         btnCerrarSesion = new javax.swing.JButton();
@@ -55,6 +142,8 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         mniNuevoCliente = new javax.swing.JMenuItem();
         jSeparator2 = new javax.swing.JPopupMenu.Separator();
         mniListadoCliente = new javax.swing.JMenuItem();
+        mniEditarCliente = new javax.swing.JMenuItem();
+        mniBorrarCliente = new javax.swing.JMenuItem();
         mnuEmpresa = new javax.swing.JMenu();
         mniNuevaEmpresa = new javax.swing.JMenuItem();
         jSeparator3 = new javax.swing.JPopupMenu.Separator();
@@ -82,9 +171,66 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
 
         pnlContenido.setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("Aquí irá la tabla de ... (Hito 2)");
-        pnlContenido.add(jLabel1, java.awt.BorderLayout.CENTER);
+        lblContador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pnlContenido.add(lblContador, java.awt.BorderLayout.SOUTH);
+
+        tblClientes.setAutoCreateRowSorter(true);
+        tblClientes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "DNI", "Nombre", "Edad", "Ubicacion", "Provincia", "Modalidad", "Reseñas", "Disponible"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.Boolean.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblClientes.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scpClientes.setViewportView(tblClientes);
+
+        pnlContenido.add(scpClientes, java.awt.BorderLayout.CENTER);
+
+        pnlHerramientas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        btnNuevo.setText("Nuevo");
+        btnNuevo.addActionListener(this::btnNuevoActionPerformed);
+        pnlHerramientas.add(btnNuevo);
+
+        btnEditar.setText("Editar");
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
+        pnlHerramientas.add(btnEditar);
+
+        btnBorrar.setText("Borrar");
+        btnBorrar.addActionListener(this::btnBorrarActionPerformed);
+        pnlHerramientas.add(btnBorrar);
+
+        lblBuscarPorNombre.setText("Buscar por nombre");
+        pnlHerramientas.add(lblBuscarPorNombre);
+
+        txtBuscar.setColumns(14);
+        txtBuscar.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBuscarKeyReleased(evt);
+            }
+        });
+        pnlHerramientas.add(txtBuscar);
+
+        pnlContenido.add(pnlHerramientas, java.awt.BorderLayout.NORTH);
+
+        getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
 
         pnlBotones.setLayout(new java.awt.BorderLayout());
 
@@ -102,9 +248,7 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
         lblEstado.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         pnlBotones.add(lblEstado, java.awt.BorderLayout.WEST);
 
-        pnlContenido.add(pnlBotones, java.awt.BorderLayout.PAGE_END);
-
-        getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
+        getContentPane().add(pnlBotones, java.awt.BorderLayout.PAGE_END);
 
         mnuArchivo.setMnemonic('A');
         mnuArchivo.setText("Archivo");
@@ -133,9 +277,17 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
 
         mniListadoCliente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniListadoCliente.setText("Listado");
-        mniListadoCliente.setEnabled(false);
         mniListadoCliente.addActionListener(this::mniListadoClienteActionPerformed);
         mnuCliente.add(mniListadoCliente);
+
+        mniEditarCliente.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniEditarCliente.setText("Editar");
+        mniEditarCliente.addActionListener(this::mniEditarClienteActionPerformed);
+        mnuCliente.add(mniEditarCliente);
+
+        mniBorrarCliente.setText("Borrar");
+        mniBorrarCliente.addActionListener(this::mniBorrarClienteActionPerformed);
+        mnuCliente.add(mniBorrarCliente);
 
         mbnPrincipal.add(mnuCliente);
 
@@ -217,12 +369,21 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
 
     private void mniNuevoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoClienteActionPerformed
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Disponible proximamente."); 
+         FormularioNuevoCliente formulario = new FormularioNuevoCliente(this, true);
+    formulario.setVisible(true);
+
+    Cliente nuevo = formulario.getClienteCreado();
+    if (nuevo != null) {
+        clientes.add(nuevo);
+        refrescarTabla();
+    }
     }//GEN-LAST:event_mniNuevoClienteActionPerformed
 
     private void mniListadoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoClienteActionPerformed
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Disponible proximamente");
+        txtBuscar.setText("");
+filtrar("");
+
     }//GEN-LAST:event_mniListadoClienteActionPerformed
 
     private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
@@ -272,6 +433,38 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
             JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
+    private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
+        // TODO add your handling code here:
+        mniNuevoClienteActionPerformed(evt);
+
+    }//GEN-LAST:event_btnNuevoActionPerformed
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+        // TODO add your handling code here:
+        editarCliente();
+    }//GEN-LAST:event_btnEditarActionPerformed
+
+    private void btnBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarActionPerformed
+        // TODO add your handling code here:
+        borrarCliente();
+
+    }//GEN-LAST:event_btnBorrarActionPerformed
+
+    private void txtBuscarKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscarKeyReleased
+        // TODO add your handling code here:
+        filtrar(txtBuscar.getText().trim());
+    }//GEN-LAST:event_txtBuscarKeyReleased
+
+    private void mniEditarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEditarClienteActionPerformed
+        // TODO add your handling code here:
+        editarCliente();
+    }//GEN-LAST:event_mniEditarClienteActionPerformed
+
+    private void mniBorrarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniBorrarClienteActionPerformed
+        // TODO add your handling code here:
+        borrarCliente();
+    }//GEN-LAST:event_mniBorrarClienteActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -298,9 +491,11 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBorrar;
     private javax.swing.JButton btnCerrarSesion;
+    private javax.swing.JButton btnEditar;
+    private javax.swing.JButton btnNuevo;
     private javax.swing.JButton btnSalir;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
@@ -308,11 +503,15 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
     private javax.swing.JPopupMenu.Separator jSeparator3;
     private javax.swing.JPopupMenu.Separator jSeparator4;
     private javax.swing.JPopupMenu.Separator jSeparator5;
+    private javax.swing.JLabel lblBuscarPorNombre;
+    private javax.swing.JLabel lblContador;
     private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JMenuBar mbnPrincipal;
     private javax.swing.JMenuItem mniAcercaDe;
+    private javax.swing.JMenuItem mniBorrarCliente;
     private javax.swing.JMenuItem mniCerrarSesion;
+    private javax.swing.JMenuItem mniEditarCliente;
     private javax.swing.JMenuItem mniListado;
     private javax.swing.JMenuItem mniListadoCliente;
     private javax.swing.JMenuItem mniListarEmpresa;
@@ -327,6 +526,10 @@ public class VentanaPrincipalLayout extends javax.swing.JFrame {
     private javax.swing.JMenu mnuEmpresa;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlContenido;
+    private javax.swing.JPanel pnlHerramientas;
+    private javax.swing.JScrollPane scpClientes;
+    private javax.swing.JTable tblClientes;
+    private javax.swing.JTextField txtBuscar;
     // End of variables declaration//GEN-END:variables
     private void confirmarSalida() {
        Object[] opciones = {"Salir", "Cancelar"};

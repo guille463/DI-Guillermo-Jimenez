@@ -28,6 +28,17 @@ public class FormularioNuevoCliente extends javax.swing.JDialog {
      public Cliente getClienteCreado() {
         return clienteCreado;
     }
+     
+     public void cargar(Cliente c) {
+    setTitle("Editar cliente");
+    txtNombre.setText(c.getNombre());
+    txtUbicacion.setText(c.getUbicacion());
+    jSpinner1.setValue(c.getEdad());
+    txtDni.setText(c.getDni());
+    cmbProvincia.setSelectedItem(c.getProvincia());
+    chkDisponible.setSelected(c.isDisponible());
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
