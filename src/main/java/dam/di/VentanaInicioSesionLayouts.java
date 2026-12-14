@@ -41,6 +41,7 @@ getRootPane().setDefaultButton(jButton1);
         jPasswordField1 = new javax.swing.JPasswordField();
         chkMostrar = new javax.swing.JCheckBox();
         jLabel1 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
@@ -55,7 +56,7 @@ getRootPane().setDefaultButton(jButton1);
         jPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 15, 1));
         jPanel2.setLayout(new java.awt.GridBagLayout());
 
-        jLabel2.setText("Usuario:");
+        jLabel2.setText("Usuario*:");
         jPanel2.add(jLabel2, new java.awt.GridBagConstraints());
 
         jTextField2.setColumns(15);
@@ -63,7 +64,7 @@ getRootPane().setDefaultButton(jButton1);
         jTextField2.addActionListener(this::jTextField2ActionPerformed);
         jPanel2.add(jTextField2, new java.awt.GridBagConstraints());
 
-        jLabel3.setText("Contraseña:");
+        jLabel3.setText("Contraseña*:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -96,6 +97,9 @@ getRootPane().setDefaultButton(jButton1);
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("YouCare.Inicio de sesion");
         jPanel1.add(jLabel1, java.awt.BorderLayout.PAGE_START);
+
+        jLabel4.setText("Los campos con * son sobligatorios");
+        jPanel1.add(jLabel4, java.awt.BorderLayout.PAGE_END);
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
 
@@ -179,6 +183,7 @@ this.dispose();
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

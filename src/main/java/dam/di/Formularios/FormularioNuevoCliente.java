@@ -252,62 +252,8 @@ public class FormularioNuevoCliente extends javax.swing.JDialog {
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // TODO add your handling code here
-    // Recoger valores
-        String nombre = txtNombre.getText().trim();
-        String ubicacion = txtUbicacion.getText().trim();
-        int edad = (Integer) jSpinner1.getValue();
-        String dni = txtDni.getText().trim().toUpperCase();
-        String provincia = cmbProvincia.getSelectedItem().toString();
-        boolean disponible = chkDisponible.isSelected();
-
-        // Comprobar campos obligatorios vacíos
-        if (nombre.isEmpty() || ubicacion.isEmpty() || dni.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(
-                this, Config.MSG_CAMPOS_VACIOS, "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
-
-        // Validar formato de Nombre
-        if (!nombre.matches(Config.REGEX_NOMBRE)) {
-            javax.swing.JOptionPane.showMessageDialog(
-                this, Config.MSG_NOMBRE_INVALIDO, "Error", javax.swing.JOptionPane.ERROR_MESSAGE
-            );
-            txtNombre.requestFocus();
-            return;
-        }
-
-        // Validar formato de DNI
-        if (!dni.matches(Config.REGEX_DNI)) {
-            javax.swing.JOptionPane.showMessageDialog(
-                this, Config.MSG_DNI_INVALIDO, "Error", javax.swing.JOptionPane.ERROR_MESSAGE
-            );
-            txtDni.requestFocus();
-            return;
-        }
-
-        // Validar selección de Provincia (usando el nombre exacto de tu Config)
-        if (cmbProvincia.getSelectedIndex() == 0) {
-            javax.swing.JOptionPane.showMessageDialog(
-                this, Config.MSG_PROVINCIA_NO_SELECCIONADA, "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE
-            );
-            cmbProvincia.requestFocus();
-            return;
-        }
-
-        // Crear el objeto Cliente con las constantes de Config
-        this.clienteCreado = new Cliente(
-            nombre, 
-            ubicacion, 
-            edad, 
-            Config.RESENAS_DEFECTO, 
-            provincia, 
-            Config.MODALIDAD_DEFECTO, 
-            disponible,
-            dni
-        );
-
-        this.dispose();
+     clienteCreado = null;
+    dispose();
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**

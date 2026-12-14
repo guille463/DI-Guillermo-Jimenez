@@ -41,8 +41,6 @@ private void refrescarTabla() {
             c.getEdad(),
             c.getUbicacion(),
             c.getProvincia(),
-            c.getModalidad(),
-            c.getResenas(),
             c.isDisponible()
         });
     }
@@ -180,14 +178,14 @@ private void filtrar(String texto) {
 
             },
             new String [] {
-                "DNI", "Nombre", "Edad", "Ubicacion", "Provincia", "Modalidad", "Reseñas", "Disponible"
+                "DNI", "Nombre", "Edad", "Ubicacion", "Provincia", "Disponible"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.Boolean.class
+                java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+                false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
